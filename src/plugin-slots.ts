@@ -9,7 +9,7 @@ export const PLUGIN_ROUTES = [
 ];
 
 export const pluginSlots = {
-  course_tab_links_slot: {
+  'org.openedx.frontend.learning.course_tab_links.v1': {
     keepDefault: true,
     plugins: [
       {
