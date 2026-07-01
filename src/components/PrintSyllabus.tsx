@@ -15,10 +15,10 @@ const buildSyllabusForPrint = (intl, blocks, rootBlock) => {
       ? `<ul><li>${items.filter(item => !!item).join('</li><li>')}</li></ul>`
       : '';
   };
-  const syllabusList = makeList(rootBlock.children.map(sectionId => `<h1>${blocks[sectionId].display_name}</h1>${
-    makeList(blocks[sectionId].children.map(subsectionId => `<h2>${blocks[subsectionId].display_name}</h2>${
-      makeList(blocks[subsectionId].children.map(unitId => `<h3>${blocks[unitId].display_name}</h3>${
-        makeList(blocks[unitId].children.flatMap((blockId) => (
+  const syllabusList = makeList((rootBlock?.children || []).map(sectionId => `<h1>${blocks[sectionId]?.display_name ?? ''}</h1>${
+    makeList((blocks[sectionId]?.children || []).map(subsectionId => `<h2>${blocks[subsectionId]?.display_name ?? ''}</h2>${
+      makeList((blocks[subsectionId]?.children || []).map(unitId => `<h3>${blocks[unitId]?.display_name ?? ''}</h3>${
+        makeList((blocks[unitId]?.children || []).flatMap((blockId) => (
           blocks[blockId]?.links?.map(link => link.text)
         )))}`))}`))}`));
 
